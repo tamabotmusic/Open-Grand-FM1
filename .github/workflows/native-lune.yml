@@ -1,0 +1,30 @@
+name: Native Lune feasibility
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/native-lune.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/engine_budget.py
+      - name: Fetch original piano
+        run: |
+          git clone --depth 1 https://github.com/o-zhu/open_grand.git upstream
+          git -C upstream rev-parse HEAD
+          ls -l upstream/src/audio/lune.bin
+      - name: Compile unchanged physical solver
+        run: |
+          clang -O3 -DROOM -c upstream/src/audio/lune/piano.c -o piano.o
+          size piano.o
+          nm -S --size-sort piano.o | tail -25
+      - name: Inspect SDK memory configuration
+        run: |
+          git clone --depth 1 https://github.com/m-vave/fm1_open.git sdk-source
+          find sdk-source/sdk -type f | grep -Ei 'link|\.ld$|\.lds$|manifest|memory' || true
+          git -C sdk-source rev-parse HEAD
