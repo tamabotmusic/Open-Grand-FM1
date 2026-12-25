@@ -1,0 +1,3 @@
+# Release and CI policy
+
+Owner decision: publish the firmware source when development is complete. Until then keep Open-Grand-FM1 private. Public auxiliary repository FM1-Emulator-Lab may contain generic emulator tests and public upstream dependencies only; no private source, credentials or private artifacts. Use standard public GitHub-hosted runners for generic tests, with bounded job timeouts. Review MIT notices, CC BY 4.0 attribution, GPLv3 linking exception and proprietary SDK redistribution terms before release; provide matching corresponding source where required. No hardware validation claims before physical testing.
