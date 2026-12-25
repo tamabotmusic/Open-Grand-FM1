@@ -1,0 +1,30 @@
+name: Lossless model storage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/model-storage.yml'
+permissions:
+  contents: read
+jobs:
+  storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch measured upstream revision
+        run: |
+          git clone https://github.com/o-zhu/open_grand.git upstream
+          git -C upstream checkout f1e77c0a900c6841f443ee666dc9ec5cda4cb781
+      - name: Measure exact reversible compression
+        run: |
+          python3 - <<'PY'
+          import zlib,lzma,bz2,json
+          from pathlib import Path
+          b=Path("upstream/src/audio/lune.bin").read_bytes()
+          results={}
+          for name,enc,dec in [('zlib',lambda b:zlib.compress(b,9),zlib.decompress),('lzma',lambda b:lzma.compress(b,preset=9),lzma.decompress),('bz2',bz2.compress,bz2.decompress)]:
+              c=enc(b)
+              assert dec(c)==b
+              results[name]={'bytes':len(c),'ratio':len(c)/len(b)}
+          print(json.dumps({'original':len(b),'rom_total':1048576,'results':results},indent=2))
+          PY
