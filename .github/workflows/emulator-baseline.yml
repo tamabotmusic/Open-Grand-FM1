@@ -24,10 +24,13 @@ jobs:
         run: cargo build --locked --release --manifest-path emulator/Cargo.toml -p fm1-emu
       - name: Reference firmware boot and MIDI capture
         run: |
+          set -o pipefail
           emulator/target/release/fm1-emu --version
           test -s sdk-source/sdk/firmware/FM-1_015.fwsc
-          emulator/target/release/fm1-emu --fwsc sdk-source/sdk/firmware/FM-1_015.fwsc --ms 4000 --keys '1500:midi:913c64,1700:midi:b1407f,2000:midi:813c00,3000:midi:b14000' --wav baseline.wav 2>&1 | tee baseline.log
+          emulator/target/release/fm1-emu --fwsc sdk-source/sdk/firmware/FM-1_015.fwsc --ms 4000 --keys '1500:midi:903c64,1700:midi:b0407f,2000:midi:803c00,3000:midi:b04000' --wav baseline.wav 2>&1 | tee baseline.log
           python3 -c 'import wave; w=wave.open("baseline.wav"); print(w.getparams()); assert w.getnframes()>0'
+      - name: Measure captured audio
+        run: python3 tools/analyze_wav.py baseline.wav | tee audio-metrics.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,6 +38,7 @@ jobs:
           path: |
             baseline.wav
             baseline.log
+            audio-metrics.json
             midi-vectors.json
             emulator-revision.txt
             sdk-revision.txt
