@@ -1,0 +1,3 @@
+# Lune Physical port gate
+
+Upstream piano.c uses 125664 padded modes, 112 voices, 128-frame blocks, four-lane float vectors, precomputed complex poles, bridge and optional room. Model alone is 3,069,392 bytes; verify exact target memory and flash layout before porting. Bank plus poles and expiry exceeds the emulator default 1 MiB RAM; emulator RAM is not evidence of physical capacity. First measure target SDK linker limits and compiler vector support. Keep the upstream model and all five velocity layers intact; investigate lossless storage and streaming only after measuring bandwidth. Do not silently reduce modes, sample rate, stereo or resonance. Native host reference and target profiling must precede any flashable release. Upstream author Oliver Zhu; preserve notices.
