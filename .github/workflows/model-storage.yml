@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Fetch measured upstream revision
         run: |
           git clone https://github.com/o-zhu/open_grand.git upstream
@@ -28,3 +29,5 @@ jobs:
               results[name]={'bytes':len(c),'ratio':len(c)/len(b)}
           print(json.dumps({'original':len(b),'rom_total':1048576,'results':results},indent=2))
           PY
+      - name: Structure-aware lossless compression
+        run: python3 tools/model_lossless.py upstream/src/audio/lune.bin
