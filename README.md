@@ -20,7 +20,7 @@ Phase 0 — feasibility research. No firmware binary is available or approved fo
 6. Require physical hardware validation before declaring a stable release.
 
 ## Development policy
-Keep this repository private during feasibility work. Use local or lightweight automated tests before consuming CI minutes. Do not modify unrelated repositories. No claims of hardware compatibility until verified.
+This repository is public by owner decision. Use standard public GitHub-hosted runners for bounded automated tests. Never commit credentials. Do not modify unrelated repositories. No claims of hardware compatibility until verified.
 
 ## Credits
 Oliver Zhu — original Open Grand project: https://github.com/o-zhu/open_grand
