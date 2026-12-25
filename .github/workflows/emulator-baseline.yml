@@ -1,0 +1,41 @@
+name: Emulator baseline
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/emulator-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate MIDI fixtures
+        run: python3 tools/midi_vectors.py > midi-vectors.json
+      - name: Fetch public upstream sources
+        run: |
+          git clone --depth 1 https://github.com/stevez0r/fm-1.git emulator
+          git clone --depth 1 https://github.com/m-vave/fm1_open.git sdk-source
+          git -C emulator rev-parse HEAD | tee emulator-revision.txt
+          git -C sdk-source rev-parse HEAD | tee sdk-revision.txt
+      - name: Build batch emulator
+        run: cargo build --locked --release --manifest-path emulator/Cargo.toml -p fm1-emu
+      - name: Reference firmware boot and MIDI capture
+        run: |
+          emulator/target/release/fm1-emu --version
+          test -s sdk-source/sdk/firmware/FM-1_015.fwsc
+          emulator/target/release/fm1-emu --fwsc sdk-source/sdk/firmware/FM-1_015.fwsc --ms 4000 --keys '1500:midi:913c64,1700:midi:b1407f,2000:midi:813c00,3000:midi:b14000' --wav baseline.wav 2>&1 | tee baseline.log
+          python3 -c 'import wave; w=wave.open("baseline.wav"); print(w.getparams()); assert w.getnframes()>0'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-baseline
+          path: |
+            baseline.wav
+            baseline.log
+            midi-vectors.json
+            emulator-revision.txt
+            sdk-revision.txt
+          retention-days: 7
