@@ -1,0 +1,48 @@
+OPEN GRAND
+Created by Oliver Zhu
+https://github.com/o-zhu/open_grand
+https://open-grand.zhuou557737.chatgpt.site/
+Support the original creator at https://ko-fi.com/oliverzhu
+
+Original code and documentation © 2026 Open Grand contributors (MIT).
+Oliver Zhu's project describes its use of GPT-6.3 Astra in development.
+See the upstream README for the full development credits.
+
+Independent desktop adaptation by Tamabot
+The adaptation provides native standalone, Audio Unit and VST3 builds,
+per-instance synthesis, MIDI controls and an offline browser edition with
+MIDI port selection. This is an unofficial build. No endorsement is implied.
+
+Music
+All seven bundled works and their performance tracks have been omitted.
+Five chords (Prueba.mid) is a five-second MIDI test made for this edition.
+The application synthesizes the notes. No reference performance recording
+is supplied.
+
+Acoustic credits
+The bitKlavier Grand, Princeton, 2021. Matt Wang, Andrés Villalta,
+Dan Trueman and collaborators. https://bitklavier.com/the-bitklavier-grand/
+Open Database of Spatial Room Impulse Responses at Detmold University
+of Music, v0.2, Set C. https://doi.org/10.5281/zenodo.4116247
+Both sources are credited under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+The calibration parameters and room data are retained from Open Grand.
+See Licencias/NOTICE.txt for full attribution and the original transformations.
+
+Software notices
+Licencias/LICENSE and NOTICE.txt cover Open Grand and its dependencies.
+Licencias/CPLUG.txt covers Tré Dudman's CPLUG, adapted for this build.
+Licencias/VST3.txt covers the Steinberg VST 3 SDK.
+Licencias/SDL2.txt covers SDL 2.32.10 used by the standalone applications.
+The stb_easy_font notice is in Source/src/stb_easy_font.h.
+Portable/licenses.txt contains the browser edition's software and font credits.
+Keep the applicable notices with redistributed copies.
+
+Version 1.4
+The editor adapts a static view of Oliver Zhu's Open Grand from the supplied
+web screenshot. It uses rasterized lettering from the project fonts. Font
+and browser notices are in Portable/licenses.txt. No interactive 3D assets
+are required. The native port includes the full Lune parameter bank, a
+paired room calculation, a native editor, presets and a bank of key noises
+rendered from Open Grand's mechanism. The native applications do not load
+an external web page. The browser build runs independently.

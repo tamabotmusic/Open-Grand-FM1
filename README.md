@@ -1,9 +1,8 @@
-# Open Grand Mobile
+# Open Grand Mobile 1.4.1 — test edition
+Original instrument: Oliver Zhu and Open Grand contributors. Independent adaptation: Tamabot. See credits and licenses.
 
-This repository is being repurposed for Open Grand 1.4.1 Mobile Web Edition, a free browser piano for tablets and phones, based on Oliver Zhu's Open Grand.
+Deploy these files at the root of an HTTPS static site (GitHub Pages). On iPad Safari, open the URL, tap Start audio, wait for Offline cache ready, then Share → Add to Home Screen. Reopen online once and confirm cache ready before testing airplane mode. Browser storage may be cleared by the OS. MIDI requires a browser implementing Web MIDI; Safari home-screen mode does not provide it. Test specialized MIDI browsers separately.
 
-Goals: preserve the acoustic engine, support touch and external MIDI in compatible browsers, sustain and offline use. Mobile compatibility is pending validation.
+Mobile changes: responsive layout, scrolling 88-key keyboard, explicit audio start, PWA manifest and cache. Original synthesis and MIDI scripts unchanged. No real-device testing yet.
 
-The FM-1 firmware experiment is discontinued. Its research remains in the Git history. No FM-1 firmware is planned.
-
-Mobile deployment is pending.
+The former M-Vave FM1 firmware feasibility study is discontinued and retained in this repository's history and historical documentation. No FM1 firmware is planned.
